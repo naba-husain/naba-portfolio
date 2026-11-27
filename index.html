@@ -9,34 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0a0e13;
-    --bg-panel: #11161d;
-    --bg-panel-2: #161d26;
-    --line: #232c37;
-    --trace: #5eead4;
-    --trace-dim: #2e6b63;
-    --amber: #ffb454;
-    --text: #e7edf3;
-    --text-dim: #8a97a5;
-    --text-faint: #56626e;
-    --mono: 'JetBrains Mono', monospace;
-    --sans: 'Inter', sans-serif;
-    --radius: 3px;
+    --bg:#0a0e13; --bg-panel:#11161d; --bg-panel-2:#161d26; --line:#232c37;
+    --trace:#5eead4; --trace-dim:#2e6b63; --amber:#ffb454;
+    --text:#e7edf3; --text-dim:#8a97a5; --text-faint:#56626e;
+    --mono:'JetBrains Mono', monospace; --sans:'Inter', sans-serif; --radius:3px;
   }
-
   *{ margin:0; padding:0; box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
-
-  body{
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-
-  ::selection{ background: var(--trace); color:#04110f; }
-
+  body{ background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6; overflow-x:hidden; }
+  ::selection{ background:var(--trace); color:#04110f; }
   a{ color:inherit; text-decoration:none; }
 
   @media (prefers-reduced-motion: reduce){
@@ -46,28 +27,20 @@
   /* background PCB grid */
   .pcb-grid{
     position:fixed; inset:0; z-index:0; pointer-events:none;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 44px 44px;
-    opacity:0.18;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 85%);
+    background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:44px 44px; opacity:0.18;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 85%);
   }
 
-  /* ---------- topbar ---------- */
+  /* topbar */
   header.topbar{
     position:fixed; top:0; left:0; right:0; z-index:50;
     display:flex; align-items:center; justify-content:space-between;
-    padding: 18px 5vw;
-    background: rgba(10,14,19,0.75);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+    padding:18px 5vw; background:rgba(10,14,19,0.75);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
   }
-  .brand{
-    font-family: var(--mono); font-weight:700; font-size:15px;
-    letter-spacing:0.5px; display:flex; align-items:center; gap:8px;
-  }
-  .brand .dot{ width:7px; height:7px; border-radius:50%; background:var(--trace); box-shadow:0 0 8px var(--trace); animation: blink 2.4s ease-in-out infinite; }
+  .brand{ font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:0.5px; display:flex; align-items:center; gap:8px; }
+  .brand .dot{ width:7px; height:7px; border-radius:50%; background:var(--trace); box-shadow:0 0 8px var(--trace); animation:blink 2.4s ease-in-out infinite; }
   @keyframes blink{ 0%,100%{opacity:1} 50%{opacity:0.25} }
 
   nav.mainnav{ display:flex; gap:34px; font-family:var(--mono); font-size:12.5px; letter-spacing:0.5px; }
@@ -76,51 +49,34 @@
   nav.mainnav a::before{ content:'0' attr(data-i) '·'; color:var(--trace-dim); margin-right:6px; }
   nav.mainnav a:hover::before{ color:var(--trace); }
 
-  .navtoggle{ display:none; }
-
   .topbar-resume{
     font-family:var(--mono); font-size:12px; color:var(--bg);
     background:var(--trace); padding:9px 16px; border-radius:5px;
-    letter-spacing:0.3px; transition: all .2s ease; white-space:nowrap;
+    letter-spacing:0.3px; transition:all .2s ease; white-space:nowrap;
   }
   .topbar-resume:hover{ background:#8ff5e2; transform:translateY(-1px); }
 
-  /* ---------- hero ---------- */
+  /* hero */
   .hero{
-    position:relative; z-index:1;
-    min-height: 100vh;
+    position:relative; z-index:1; min-height:100vh;
     display:flex; flex-direction:column; justify-content:center;
-    padding: 120px 5vw 80px;
-    border-bottom:1px solid var(--line);
+    padding:120px 5vw 80px; border-bottom:1px solid var(--line);
   }
   #waveform{ position:absolute; inset:0; width:100%; height:100%; opacity:0.55; }
-
   .hero-inner{ position:relative; z-index:2; max-width:1100px; }
 
-  .eyebrow{
-    font-family:var(--mono); font-size:12.5px; color:var(--trace);
-    letter-spacing:2px; text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:26px;
-  }
-  .eyebrow::before{ content:''; width:26px; height:1px; background:var(--trace); }
-
   h1.name{
-    font-family:var(--mono); font-weight:800;
-    font-size: clamp(42px, 7vw, 92px);
-    line-height:1.02; letter-spacing:-1px;
-    color:var(--text);
+    font-family:var(--mono); font-weight:800; font-size:clamp(42px, 7vw, 92px);
+    line-height:1.02; letter-spacing:-1px; color:var(--text);
   }
   h1.name .glow{ color:var(--trace); text-shadow:0 0 30px rgba(94,234,212,0.35); }
 
   .role-line{
-    font-family:var(--sans); font-weight:500;
-    font-size: clamp(16px, 2.2vw, 22px);
-    color:var(--text-dim); margin-top:22px; max-width:640px;
+    font-family:var(--sans); font-weight:500; font-size:clamp(16px, 2.2vw, 22px);
+    color:var(--text-dim); margin-top:22px; max-width:680px;
   }
-  .role-line b{ color:var(--text); font-weight:700; }
 
-  .hero-meta{
-    margin-top:44px; display:flex; flex-wrap:wrap; gap:14px;
-  }
+  .hero-meta{ margin-top:44px; display:flex; flex-wrap:wrap; gap:14px; }
   .chip{
     font-family:var(--mono); font-size:12px; color:var(--text-dim);
     border:1px solid var(--line); padding:7px 13px; border-radius:20px;
@@ -132,7 +88,7 @@
   .btn{
     font-family:var(--mono); font-size:13px; font-weight:600; letter-spacing:0.4px;
     padding:14px 26px; border-radius:var(--radius); cursor:pointer; border:1px solid transparent;
-    display:inline-flex; align-items:center; gap:10px; transition: all .2s ease;
+    display:inline-flex; align-items:center; gap:10px; transition:all .2s ease;
   }
   .btn-primary{ background:var(--trace); color:#04110f; }
   .btn-primary:hover{ background:#8ff5e2; transform:translateY(-2px); box-shadow:0 8px 24px rgba(94,234,212,0.25); }
@@ -143,54 +99,46 @@
     position:absolute; bottom:34px; left:5vw; font-family:var(--mono); font-size:11px; color:var(--text-faint);
     display:flex; align-items:center; gap:10px;
   }
-  .scroll-hint .bar{ width:1px; height:34px; background:linear-gradient(var(--trace), transparent); animation: scrolldown 1.8s ease-in-out infinite; }
+  .scroll-hint .bar{ width:1px; height:34px; background:linear-gradient(var(--trace), transparent); animation:scrolldown 1.8s ease-in-out infinite; }
   @keyframes scrolldown{ 0%{transform:translateY(0); opacity:1} 100%{transform:translateY(20px); opacity:0} }
 
-  /* ---------- section shell ---------- */
-  section{ position:relative; z-index:1; padding: 110px 5vw; border-bottom:1px solid var(--line); }
+  /* section shell */
+  section{ position:relative; z-index:1; padding:110px 5vw; border-bottom:1px solid var(--line); }
   .section-head{ margin-bottom:56px; max-width:720px; }
-  .section-tag{
-    font-family:var(--mono); font-size:12px; color:var(--trace-dim);
-    letter-spacing:2px; text-transform:uppercase; margin-bottom:14px;
-  }
+  .section-tag{ font-family:var(--mono); font-size:12px; color:var(--trace-dim); letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
   .section-tag b{ color:var(--trace); }
-  h2.section-title{
-    font-family:var(--mono); font-weight:700; font-size:clamp(28px,4vw,42px);
-    letter-spacing:-0.5px;
-  }
+  h2.section-title{ font-family:var(--mono); font-weight:700; font-size:clamp(28px,4vw,42px); letter-spacing:-0.5px; }
   .section-sub{ color:var(--text-dim); margin-top:16px; font-size:15.5px; max-width:600px; }
 
-  /* ---------- about ---------- */
-  .about-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap:70px; align-items:start; }
+  /* about */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:70px; align-items:start; }
   .about-body p{ color:var(--text-dim); font-size:16px; margin-bottom:18px; max-width:560px; }
   .about-body strong{ color:var(--text); font-weight:600; }
-
-  .stat-panel{
-    background:var(--bg-panel); border:1px solid var(--line); border-radius:6px; padding:26px;
-  }
+  .stat-panel{ background:var(--bg-panel); border:1px solid var(--line); border-radius:6px; padding:26px; }
   .stat-panel .head{ font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:18px; display:flex; justify-content:space-between; }
-  .stat-row{ display:flex; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
-  a.stat-link{ cursor:pointer; transition: opacity .2s; }
+  .stat-row{ display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+  a.stat-link{ cursor:pointer; transition:opacity .2s; }
   a.stat-link:hover{ opacity:0.7; }
   .stat-row:first-of-type{ border-top:none; }
   .stat-row span:first-child{ color:var(--text-dim); }
-  .stat-row span:last-child{ color:var(--trace); font-weight:600; }
+  .stat-row span:last-child{ color:var(--trace); font-weight:600; text-align:right; }
 
-  /* ---------- skills ---------- */
+  /* skills */
   .skill-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
-  .skill-card{ background:var(--bg-panel); padding:28px; transition: background .2s; }
+  .skill-card{ background:var(--bg-panel); padding:28px; transition:background .2s; }
   .skill-card:hover{ background:var(--bg-panel-2); }
   .skill-card .icon{ font-family:var(--mono); font-size:11px; color:var(--trace); border:1px solid var(--trace-dim); width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:6px; margin-bottom:18px; }
   .skill-card h3{ font-family:var(--mono); font-size:14.5px; margin-bottom:14px; letter-spacing:0.3px; }
   .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
   .skill-tags span{ font-family:var(--mono); font-size:11.5px; color:var(--text-dim); background:rgba(255,255,255,0.03); border:1px solid var(--line); padding:5px 10px; border-radius:4px; }
+  .learning-line{ margin-top:22px; font-family:var(--mono); font-size:12.5px; color:var(--text-dim); }
+  .learning-line b{ color:var(--amber); font-weight:600; margin-right:8px; }
 
-  /* ---------- featured projects ---------- */
+  /* featured projects */
   .featured-list{ display:flex; flex-direction:column; gap:22px; margin-bottom:70px; }
   .featured-project{
-    background: linear-gradient(180deg, rgba(94,234,212,0.05), transparent 40%), var(--bg-panel);
-    border:1px solid var(--line); border-left:3px solid var(--trace);
-    border-radius:6px; padding:34px 36px;
+    background:linear-gradient(180deg, rgba(94,234,212,0.05), transparent 40%), var(--bg-panel);
+    border:1px solid var(--line); border-left:3px solid var(--trace); border-radius:6px; padding:34px 36px;
   }
   .fp-head{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
   .fp-badge{
@@ -200,10 +148,7 @@
   }
   .featured-project h3{ font-family:var(--mono); font-size:19px; font-weight:700; line-height:1.35; }
   .fp-problem{ color:var(--text-dim); font-size:14.5px; margin-bottom:12px; max-width:820px; }
-  .fp-label{
-    font-family:var(--mono); font-size:10.5px; letter-spacing:1px; text-transform:uppercase;
-    color:var(--amber); margin-right:10px; display:inline-block; min-width:76px;
-  }
+  .fp-label{ font-family:var(--mono); font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--amber); margin-right:10px; display:inline-block; min-width:76px; }
   .featured-project .stack{ margin-top:18px; display:flex; flex-wrap:wrap; gap:7px; }
   .featured-project .stack span{ font-family:var(--mono); font-size:11px; color:var(--trace); border:1px solid var(--trace-dim); padding:4px 9px; border-radius:4px; }
 
@@ -213,67 +158,57 @@
   }
   .more-projects-head::after{ content:''; flex:1; height:1px; background:var(--line); }
 
-  /* ---------- certificates ---------- */
+  /* certificates */
   .cert-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
-  .cert-card{ background:var(--bg-panel); padding:26px; cursor:pointer; transition: background .2s; }
+  .cert-card{ background:var(--bg-panel); padding:26px; cursor:pointer; transition:background .2s; }
   .cert-card:hover{ background:var(--bg-panel-2); }
   .cert-card .tag{ font-family:var(--mono); font-size:10.5px; color:var(--amber); letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:12px; }
   .cert-card h4{ font-size:15.5px; font-weight:700; margin-bottom:16px; line-height:1.4; }
   .cert-card .cert-view{ font-family:var(--mono); font-size:11.5px; color:var(--trace); }
 
-  /* ---------- proof links ---------- */
+  /* proof links */
   .proof-link{
     margin-top:18px; display:inline-flex; align-items:center; gap:8px;
     font-family:var(--mono); font-size:12px; color:var(--trace); cursor:pointer;
     border:1px solid var(--trace-dim); padding:9px 15px; border-radius:6px;
-    background:rgba(94,234,212,0.05); transition: all .2s ease; width:fit-content;
+    background:rgba(94,234,212,0.05); transition:all .2s ease; width:fit-content;
   }
   .proof-link:hover{ background:rgba(94,234,212,0.14); border-color:var(--trace); }
   .proof-link.small{ font-size:11px; padding:6px 12px; margin-top:14px; }
 
-  /* ---------- media modal ---------- */
+  /* media modal */
   .modal-overlay{
     position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center;
     background:rgba(4,7,10,0.9); backdrop-filter:blur(8px); padding:6vw;
-    opacity:0; pointer-events:none; transition: opacity .2s ease;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
   }
   .modal-overlay.open{ opacity:1; pointer-events:auto; }
-  .modal-box{
-    background:var(--bg-panel); border:1px solid var(--line); border-radius:8px;
-    max-width:820px; width:100%; max-height:86vh; overflow:auto; padding:28px; position:relative;
-  }
+  .modal-box{ background:var(--bg-panel); border:1px solid var(--line); border-radius:8px; max-width:820px; width:100%; max-height:86vh; overflow:auto; padding:28px; position:relative; }
   .modal-close{
     position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%;
     border:1px solid var(--line); background:none; color:var(--text-dim); cursor:pointer;
-    font-family:var(--mono); font-size:15px; transition: all .2s;
+    font-family:var(--mono); font-size:15px; transition:all .2s;
   }
   .modal-close:hover{ color:var(--trace); border-color:var(--trace); }
   .modal-title{ font-family:var(--mono); font-weight:700; font-size:16px; margin-bottom:20px; padding-right:44px; line-height:1.4; }
   .modal-media img, .modal-media video{ width:100%; border-radius:6px; display:block; }
   .modal-media iframe{ width:100%; height:70vh; border:none; border-radius:6px; }
-  .modal-hint{
-    font-family:var(--mono); font-size:12.5px; color:var(--text-faint); text-align:center;
-    padding:50px 16px; border:1px dashed var(--line); border-radius:6px; line-height:1.9;
-  }
+  .modal-hint{ font-family:var(--mono); font-size:12.5px; color:var(--text-faint); text-align:center; padding:50px 16px; border:1px dashed var(--line); border-radius:6px; line-height:1.9; }
   .modal-hint code{ color:var(--trace); word-break:break-all; }
 
-  /* ---------- projects (secondary list) ---------- */
+  /* projects (secondary list) */
   .project-list{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
-  .project{
-    background:var(--bg-panel); padding:38px 34px; display:grid; grid-template-columns: 90px 1fr 220px; gap:30px; align-items:start;
-    transition: background .2s;
-  }
+  .project{ background:var(--bg-panel); padding:38px 34px; display:grid; grid-template-columns:90px 1fr 220px; gap:30px; align-items:start; transition:background .2s; }
   .project:hover{ background:var(--bg-panel-2); }
   .project .idx{ font-family:var(--mono); font-size:13px; color:var(--text-faint); padding-top:4px; }
   .project h3{ font-family:var(--mono); font-size:19px; font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-  .badge{ font-family:var(--mono); font-size:10px; letter-spacing:0.5px; text-transform:uppercase; color:var(--amber); border:1px solid #5a4326; background:rgba(255,180,84,0.08); padding:3px 8px; border-radius:20px; }
   .project p{ color:var(--text-dim); font-size:14.5px; margin-bottom:6px; }
   .project ul{ margin-top:10px; padding-left:18px; color:var(--text-dim); font-size:14px; }
   .project ul li{ margin-bottom:5px; }
   .project .stack{ display:flex; flex-wrap:wrap; gap:7px; align-content:flex-start; }
   .project .stack span{ font-family:var(--mono); font-size:11px; color:var(--trace); border:1px solid var(--trace-dim); padding:4px 9px; border-radius:4px; height:fit-content; }
 
-  /* ---------- timeline (education/experience) ---------- */
+  /* timeline (experience + education) */
   .timeline{ position:relative; padding-left:34px; }
   .timeline::before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:linear-gradient(var(--trace), var(--line)); }
   .tl-item{ position:relative; margin-bottom:42px; }
@@ -281,53 +216,51 @@
   .tl-date{ font-family:var(--mono); font-size:12px; color:var(--trace); margin-bottom:6px; }
   .tl-title{ font-family:var(--mono); font-size:17px; font-weight:700; margin-bottom:4px; }
   .tl-sub{ color:var(--text-dim); font-size:14px; }
+  .tl-list{ margin-top:12px; padding-left:18px; color:var(--text-dim); font-size:14px; max-width:760px; }
+  .tl-list li{ margin-bottom:6px; }
 
-  /* ---------- awards + publication ---------- */
+  /* awards + publication */
   .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:50px; }
   .award-card{ border:1px solid var(--line); border-radius:6px; padding:24px; margin-bottom:16px; background:var(--bg-panel); }
   .award-card .tag{ font-family:var(--mono); font-size:10.5px; color:var(--amber); letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; display:block; }
   .award-card h4{ font-size:15.5px; margin-bottom:6px; font-weight:700; }
   .award-card p{ color:var(--text-dim); font-size:13.5px; }
-
   .pub-card{ border:1px solid var(--trace-dim); border-radius:6px; padding:28px; background:linear-gradient(180deg, rgba(94,234,212,0.06), transparent); }
   .pub-card .tag{ font-family:var(--mono); font-size:10.5px; color:var(--trace); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; display:block; }
   .pub-card h4{ font-size:16.5px; margin-bottom:10px; font-weight:700; line-height:1.4; }
   .pub-card p{ color:var(--text-dim); font-size:13.5px; margin-bottom:6px; }
 
-  /* ---------- contact ---------- */
+  /* contact */
   .contact-wrap{ display:flex; flex-direction:column; align-items:flex-start; gap:30px; }
   .contact-wrap h2.section-title{ font-size:clamp(32px,5vw,56px); max-width:760px; line-height:1.15; }
   .contact-links{ display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; }
   .clink{
     font-family:var(--mono); font-size:13px; border:1px solid var(--line); padding:16px 22px; border-radius:6px;
-    display:flex; align-items:center; gap:12px; min-width:230px; transition: all .2s;
+    display:flex; align-items:center; gap:12px; min-width:230px; transition:all .2s;
   }
   .clink:hover{ border-color:var(--trace); background:rgba(94,234,212,0.05); transform:translateY(-2px); }
   .clink .l{ color:var(--text-faint); font-size:10.5px; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:4px; }
   .clink .v{ color:var(--text); }
 
   footer{
-    padding: 34px 5vw; display:flex; justify-content:space-between; align-items:center;
+    padding:34px 5vw; display:flex; justify-content:space-between; align-items:center;
     font-family:var(--mono); font-size:11.5px; color:var(--text-faint); flex-wrap:wrap; gap:12px;
   }
 
-  /* scan line accent on section headers */
-  .section-tag::after{ content:''; display:inline-block; width:60px; }
-
-  @media (max-width: 900px){
+  @media (max-width:900px){
     nav.mainnav{ display:none; }
-    .hero-inner{ grid-template-columns:1fr; gap:40px; }
     .about-grid{ grid-template-columns:1fr; gap:40px; }
     .skill-grid{ grid-template-columns:1fr 1fr; }
     .cert-grid{ grid-template-columns:1fr 1fr; }
     .project{ grid-template-columns:1fr; }
     .two-col{ grid-template-columns:1fr; }
   }
-  @media (max-width: 560px){
+  @media (max-width:560px){
     .skill-grid{ grid-template-columns:1fr; }
     .cert-grid{ grid-template-columns:1fr; }
     header.topbar{ padding:16px 6vw; }
     section{ padding:80px 6vw; }
+    .featured-project{ padding:26px 22px; }
   }
 </style>
 </head>
@@ -341,7 +274,7 @@
     <a href="#about" data-i="1">about</a>
     <a href="#skills" data-i="2">skills</a>
     <a href="#projects" data-i="3">projects</a>
-    <a href="#timeline" data-i="4">education</a>
+    <a href="#timeline" data-i="4">experience</a>
     <a href="#certificates" data-i="5">certificates</a>
     <a href="#awards" data-i="6">awards</a>
     <a href="#contact" data-i="7">contact</a>
@@ -354,12 +287,14 @@
   <canvas id="waveform"></canvas>
   <div class="hero-inner">
     <h1 class="name">Naba<br>Hos<span class="glow">mani</span></h1>
-    <p class="role-line">Final-year ECE student implementing computer vision, RAG, and LLM-based systems — with a growing interest in machine learning and how it fits into real, working software.</p>
+    <p class="role-line">Final-year ECE student and software development intern building backend systems, RAG pipelines, and LLM-based applications — with a growing interest in machine learning and how it fits into real, working software.</p>
 
     <div class="hero-meta">
       <div class="chip">Hubballi, India</div>
       <div class="chip">KLE Technological University · Final Year</div>
       <div class="chip">CGPA 8.6</div>
+      <div class="chip">SDE Intern · Dwara Fintech Solutions</div>
+      <div class="chip">IEEE Published · INCECT 2026</div>
       <div class="chip">Open to AI/ML &amp; SDE roles</div>
     </div>
 
@@ -380,20 +315,23 @@
   </div>
   <div class="about-grid">
     <div class="about-body">
-      <p>I'm a final-year engineering student building at the boundary of hardware and intelligence — designing <strong>systems that sit on top of machine learning models</strong>: retrieval pipelines, computer vision inference, and applications powered by LLMs.</p>
-      <p>My strongest work so far is a <strong>RAG-based video question-answering system</strong> that earned me a paper acceptance at INCECT 2026 — it retrieves the right moment in a video and grounds an LLM's answer in it. I've also shipped an <strong>OpenCV helmet-detection pipeline</strong>, an <strong>AI-powered grievance triage system</strong> using NLP and RAG, and an <strong>ML risk-prediction module</strong> for Smart India Hackathon 2025. Along the way I picked up Retrieval-Augmented Generation, LLM prompting, and vector search as core tools, on top of a solid base in data structures, OOP, and Python libraries like Pandas and scikit-learn.</p>
+      <p>I'm a final-year engineering student building at the boundary of hardware and intelligence — designing <strong>backend services and systems that sit on top of machine learning models</strong>: retrieval pipelines, computer vision inference, and applications powered by LLMs.</p>
+      <p>My strongest work so far is a <strong>RAG-based video question-answering system</strong> published at IEEE INCECT 2026 — it retrieves the right moment in a video and grounds an LLM's answer in it, with <strong>90% Top-1 retrieval accuracy</strong>. I've also built a <strong>CNN-based intrusion detection system</strong> deployed on NVIDIA Jetson AGX Orin, an <strong>OpenCV helmet-detection pipeline</strong>, an <strong>AI-powered grievance triage system</strong>, and an <strong>ML risk-prediction module</strong> for Smart India Hackathon 2025.</p>
+      <p>Alongside college, I work as a <strong>Software Development Intern at Dwara Fintech Solutions</strong>, contributing to backend development and REST API integration for AI-driven fintech applications. I'm also building a <strong>secure banking and fraud detection backend</strong> with FastAPI and PostgreSQL, on top of a solid base in data structures, OOP, operating systems, and computer networks.</p>
       <p>My electronics background gives me an edge I don't undersell — I understand systems end-to-end, sensor to signal to decision — but the roles I'm chasing are <strong>software engineering and AI/ML engineering</strong> roles. I want to keep building things that run in production, not just in a notebook.</p>
     </div>
     <div class="stat-panel">
       <div class="head"><span>SYS_INFO</span><span>v2027</span></div>
       <div class="stat-row"><span>degree</span><span>B.E. ECE</span></div>
       <div class="stat-row"><span>university</span><span>KLE Tech</span></div>
+      <div class="stat-row"><span>cgpa</span><span>8.6 / 10</span></div>
       <div class="stat-row"><span>graduation</span><span>2027</span></div>
-      <div class="stat-row"><span>focus</span><span>Software · AI/ML · GenAI</span></div>
+      <div class="stat-row"><span>experience</span><span>SDE Intern · Dwara Fintech</span></div>
+      <div class="stat-row"><span>focus</span><span>Backend · AI/ML · GenAI</span></div>
       <div class="stat-row"><span>target roles</span><span>SDE · AI/ML Engineer</span></div>
-      <div class="stat-row"><span>languages</span><span>Python, Java, SQL</span></div>
-      <a href="#certificates" class="stat-row stat-link"><span>certifications</span><span>6 →</span></a>
-      <div class="stat-row"><span>publications</span><span>1 (INCECT 2026)</span></div>
+      <div class="stat-row"><span>languages</span><span>Python, Java, JavaScript, SQL</span></div>
+      <a href="#certificates" class="stat-row stat-link"><span>certifications</span><span>8 →</span></a>
+      <div class="stat-row"><span>publications</span><span>1 (IEEE · INCECT 2026)</span></div>
     </div>
   </div>
 </section>
@@ -403,23 +341,33 @@
   <div class="section-head">
     <div class="section-tag">02 · <b>Skills</b></div>
     <h2 class="section-title">The stack, by layer.</h2>
-    <p class="section-sub">Grouped the way I actually use them — core programming and software tooling first, then the ML/AI layer built on top.</p>
+    <p class="section-sub">Grouped the way I actually use them — core programming and backend first, then the data, ML and AI layers built on top.</p>
   </div>
   <div class="skill-grid">
     <div class="skill-card">
       <div class="icon">&lt;/&gt;</div>
       <h3>Programming</h3>
-      <div class="skill-tags"><span>Python</span><span>Java</span><span>SQL</span><span>OOP</span><span>DSA</span></div>
+      <div class="skill-tags"><span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">⇄</div>
+      <h3>Backend Development</h3>
+      <div class="skill-tags"><span>FastAPI</span><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>API Integration</span><span>JSON</span><span>Middleware</span><span>Input Validation</span><span>Error Handling</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">▤</div>
+      <h3>Databases</h3>
+      <div class="skill-tags"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>SQL Queries</span><span>CRUD Operations</span></div>
     </div>
     <div class="skill-card">
       <div class="icon">✦</div>
-      <h3>Generative AI</h3>
-      <div class="skill-tags"><span>RAG</span><span>LLMs</span><span>Prompt Engineering</span><span>Ollama</span><span>Vector Search</span></div>
+      <h3>AI &amp; Generative AI</h3>
+      <div class="skill-tags"><span>LLMs</span><span>RAG</span><span>Semantic Embeddings</span><span>Vector Similarity Search</span><span>Whisper</span><span>BGE-m3</span><span>Ollama</span><span>Prompt Engineering</span></div>
     </div>
     <div class="skill-card">
       <div class="icon">Σ</div>
-      <h3>Machine Learning</h3>
-      <div class="skill-tags"><span>scikit-learn</span><span>Feature Engineering</span><span>Model Evaluation</span><span>Supervised Learning</span></div>
+      <h3>Machine Learning &amp; Data</h3>
+      <div class="skill-tags"><span>Machine Learning</span><span>CNN</span><span>scikit-learn</span><span>Feature Engineering</span><span>Model Evaluation</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span></div>
     </div>
     <div class="skill-card">
       <div class="icon">◉</div>
@@ -427,16 +375,22 @@
       <div class="skill-tags"><span>OpenCV</span><span>Image Processing</span><span>Object Detection</span><span>Image Classification</span></div>
     </div>
     <div class="skill-card">
+      <div class="icon">≋</div>
+      <h3>Streaming &amp; Distributed Systems</h3>
+      <div class="skill-tags"><span>Apache Kafka</span><span>Event-Driven Architecture</span><span>Data Streaming Fundamentals</span><span>Distributed Systems Fundamentals</span></div>
+    </div>
+    <div class="skill-card">
       <div class="icon">π</div>
-      <h3>Python Libraries</h3>
-      <div class="skill-tags"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span></div>
+      <h3>Core Computer Science</h3>
+      <div class="skill-tags"><span>Data Structures &amp; Algorithms</span><span>OOP</span><span>Operating Systems</span><span>Computer Networks</span><span>Linux</span></div>
     </div>
     <div class="skill-card">
       <div class="icon">⚙</div>
       <h3>Tools &amp; Workflow</h3>
-      <div class="skill-tags"><span>Git &amp; GitHub</span><span>VS Code</span><span>Jupyter</span><span>MATLAB</span></div>
+      <div class="skill-tags"><span>Software Testing</span><span>Debugging</span><span>Troubleshooting</span><span>Git &amp; GitHub</span><span>Postman</span><span>npm</span><span>Nodemon</span><span>Streamlit</span><span>VS Code</span><span>Jupyter</span><span>MATLAB</span></div>
     </div>
   </div>
+  <p class="learning-line"><b>Currently learning:</b> LangChain · LangGraph · Kafka Producers &amp; Consumers · Monitoring &amp; Observability</p>
 </section>
 
 <!-- PROJECTS -->
@@ -444,21 +398,32 @@
   <div class="section-head">
     <div class="section-tag">03 · <b>Projects</b></div>
     <h2 class="section-title">Software, first.</h2>
-    <p class="section-sub">Three builds where I went deepest on the software side — retrieval, language models, and ML applied to a real safety problem.</p>
+    <p class="section-sub">Four builds where I went deepest on the software side — retrieval, language models, secure backends, and ML applied to a real safety problem.</p>
   </div>
 
   <div class="featured-list">
 
     <div class="featured-project">
       <div class="fp-head">
-        <span class="fp-badge">Featured · Published</span>
+        <span class="fp-badge">Featured · IEEE Published</span>
         <h3>RAG-Based Video Question Answering with Timestamp Localization</h3>
       </div>
       <p class="fp-problem"><span class="fp-label">Problem</span> Searching inside a video is painful — you know the answer is in there somewhere, but not where.</p>
-      <p class="fp-problem"><span class="fp-label">Approach</span> Transcribed video into text, chunked and embedded the transcript, and stored it in a vector index. When a question comes in, the system retrieves the most relevant chunks and grounds an LLM's answer (served through Ollama) in that retrieved text — instead of letting the model guess. Each retrieved chunk carries its original timestamp, so the answer links straight back to the exact moment in the video.</p>
-      <p class="fp-problem"><span class="fp-label">Result</span> Paper accepted for presentation at INCECT 2026.</p>
-      <div class="stack"><span>Python</span><span>RAG</span><span>Vector Search</span><span>Ollama</span><span>NLP</span><span>LLM</span></div>
+      <p class="fp-problem"><span class="fp-label">Approach</span> Built a Retrieval-Augmented Generation pipeline that transcribes video with Whisper, chunks the transcript, and embeds it with BGE-m3. When a question comes in, cosine similarity retrieves the most relevant chunks and grounds an LLM's answer (served through Ollama) in that text — instead of letting the model guess. Each chunk carries its original timestamp, so the answer links straight back to the exact moment in the video.</p>
+      <p class="fp-problem"><span class="fp-label">Result</span> 90% Top-1 retrieval accuracy. Peer-reviewed paper published on IEEE Xplore at INCECT 2026.</p>
+      <div class="stack"><span>Python</span><span>Whisper</span><span>BGE-m3</span><span>RAG</span><span>Vector Search</span><span>Ollama</span><span>LLM</span></div>
       <div class="proof-link" onclick="openMedia('assets/projects/rag-video-qa.png','RAG Video Q&amp;A with Timestamp Localization — Proof of Work')">▶ View demo / proof</div>
+    </div>
+
+    <div class="featured-project">
+      <div class="fp-head">
+        <span class="fp-badge">Featured · In Progress</span>
+        <h3>Secure Banking Transaction Processing &amp; Fraud Detection System</h3>
+      </div>
+      <p class="fp-problem"><span class="fp-label">Problem</span> Banking backends have to process transactions securely and flag suspicious activity before it turns into a loss.</p>
+      <p class="fp-problem"><span class="fp-label">Approach</span> Developing backend REST APIs for transaction processing, account management, and balance verification. Securing them with JWT authentication, role-based access control, transaction validation, and audit logging. On top of that, a rule-based fraud detection module identifies suspicious transaction patterns and generates risk alerts.</p>
+      <p class="fp-problem"><span class="fp-label">Status</span> Currently in development.</p>
+      <div class="stack"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>JWT</span><span>RBAC</span></div>
     </div>
 
     <div class="featured-project">
@@ -496,6 +461,19 @@
     <div class="project">
       <div class="idx">01</div>
       <div>
+        <h3>Intrusion Detection System for Automotive Ethernet</h3>
+        <p>A CNN-based system that identifies and classifies network attacks on automotive Ethernet traffic.</p>
+        <ul>
+          <li>Trained the CNN on the TOW-IDS dataset to detect and classify attacks</li>
+          <li>Deployed the model on NVIDIA Jetson AGX Orin with a Streamlit dashboard to visualize detections and vehicle zones</li>
+        </ul>
+      </div>
+      <div class="stack"><span>Python</span><span>CNN</span><span>Streamlit</span><span>Jetson AGX Orin</span></div>
+    </div>
+
+    <div class="project">
+      <div class="idx">02</div>
+      <div>
         <h3>Physics-Aware Dataset Creation for Warehouse Robotics</h3>
         <p>A simulation framework that generates labeled deadlock scenarios for autonomous mobile robots, used to train detection and avoidance.</p>
         <ul>
@@ -508,7 +486,7 @@
     </div>
 
     <div class="project">
-      <div class="idx">02</div>
+      <div class="idx">03</div>
       <div>
         <h3>Helmet Detection System</h3>
         <p>A real-time computer vision system that flags missing helmet usage from live video feeds.</p>
@@ -522,7 +500,7 @@
     </div>
 
     <div class="project">
-      <div class="idx">03</div>
+      <div class="idx">04</div>
       <div>
         <h3>Smart Accident Detection &amp; Alert System</h3>
         <p>A rule-based detection layer that reads accelerometer data and fires automated alerts to cut emergency response time.</p>
@@ -538,13 +516,23 @@
   </div>
 </section>
 
-<!-- TIMELINE -->
+<!-- EXPERIENCE + EDUCATION -->
 <section id="timeline">
   <div class="section-head">
-    <div class="section-tag">04 · <b>Education</b></div>
+    <div class="section-tag">04 · <b>Experience &amp; Education</b></div>
     <h2 class="section-title">The path so far.</h2>
   </div>
   <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">2025 — 2026</div>
+      <div class="tl-title">Software Development Intern – AI and Fintech</div>
+      <div class="tl-sub">Dwara Fintech Solutions, Dharwad, India</div>
+      <ul class="tl-list">
+        <li>Contributed to backend software development and REST API integration for fintech applications, supporting application functionality and data exchange.</li>
+        <li>Worked on AI-driven financial applications, automation workflows, and machine learning model integration.</li>
+        <li>Assisted with data pipelines, financial data analysis, and application architecture in collaboration with engineering teams.</li>
+      </ul>
+    </div>
     <div class="tl-item">
       <div class="tl-date">2023 — 2027</div>
       <div class="tl-title">B.E. Electronics &amp; Communication Engineering</div>
@@ -563,7 +551,6 @@
   </div>
 </section>
 
-
 <!-- CERTIFICATES -->
 <section id="certificates">
   <div class="section-head">
@@ -572,6 +559,16 @@
     <p class="section-sub">Click any certificate to view the original.</p>
   </div>
   <div class="cert-grid">
+    <div class="cert-card" onclick="openMedia('assets/certs/full-stack-web-development-meta.pdf','Full-Stack Web Development — Meta / Coursera')">
+      <span class="tag">Meta · Coursera</span>
+      <h4>Full-Stack Web Development</h4>
+      <span class="cert-view">View certificate →</span>
+    </div>
+    <div class="cert-card" onclick="openMedia('assets/certs/software-testing-nptel.pdf','Software Testing — NPTEL')">
+      <span class="tag">NPTEL</span>
+      <h4>Software Testing</h4>
+      <span class="cert-view">View certificate →</span>
+    </div>
     <div class="cert-card" onclick="openMedia('assets/certs/ai-foundations-associate.pdf','AI Foundations Associate — Oracle')">
       <span class="tag">Oracle</span>
       <h4>AI Foundations Associate</h4>
@@ -631,10 +628,10 @@
     </div>
     <div>
       <div class="pub-card">
-        <span class="tag">Publication</span>
-        <h4>RAG-Based Video Question Answering with Timestamp Localization</h4>
-        <p>International Conference on Emerging Computing Technologies (INCECT 2026)</p>
-        <p>Proposed a RAG-based framework for video question answering with timestamp localization, using LLMs to improve contextual video understanding.</p>
+        <span class="tag">Publication · IEEE Xplore</span>
+        <h4>Answer is not Enough: RAG-Based Video Question Answering with Timestamp Localization</h4>
+        <p>IEEE Xplore, INCECT 2026 — peer-reviewed conference paper.</p>
+        <p>Proposed a RAG-based framework for video question answering with timestamp localization, using LLMs to improve contextual video understanding. Achieved 90% Top-1 retrieval accuracy.</p>
       </div>
     </div>
   </div>
@@ -645,7 +642,7 @@
   <div class="contact-wrap">
     <div class="section-tag">07 · <b>Contact</b></div>
     <h2 class="section-title">Let's build something that runs in production, not just in a notebook.</h2>
-    <p class="section-sub">Open to internships and entry-level roles in AI/ML, computer vision, and software engineering.</p>
+    <p class="section-sub">Open to internships and entry-level roles in AI/ML, backend development, and software engineering.</p>
     <div class="contact-links">
       <a class="clink" href="mailto:nabahusain03@gmail.com"><span>✉</span><span><span class="l">Email</span><span class="v">nabahusain03@gmail.com</span></span></a>
       <a class="clink" href="https://linkedin.com/in/naba-hosmani-85381841b" target="_blank" rel="noopener"><span>in</span><span><span class="l">LinkedIn</span><span class="v">naba-hosmani</span></span></a>
@@ -728,7 +725,6 @@
     ctx.clearRect(0,0,w,h);
     const midY = h * 0.62;
 
-    // trace 1: smooth analog-ish signal
     ctx.beginPath();
     ctx.strokeStyle = 'rgba(94,234,212,0.55)';
     ctx.lineWidth = 1.6 * devicePixelRatio;
@@ -740,7 +736,6 @@
     }
     ctx.stroke();
 
-    // trace 2: faint secondary/digital-ish signal
     ctx.beginPath();
     ctx.strokeStyle = 'rgba(255,180,84,0.22)';
     ctx.lineWidth = 1.2 * devicePixelRatio;
@@ -759,7 +754,7 @@
   }
   draw();
 
-  // nav active-link + reveal on scroll
+  // reveal sections on scroll
   const sections = document.querySelectorAll('section');
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
